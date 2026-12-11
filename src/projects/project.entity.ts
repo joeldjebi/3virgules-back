@@ -16,6 +16,8 @@ export interface GalleryItem {
 export interface TextItem {
   title: string;
   text: string;
+  /** Capture d'écran qui illustre l'élément (fonctionnalités). */
+  imageUrl?: string | null;
 }
 export interface StatItem {
   value: string;

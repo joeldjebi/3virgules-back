@@ -61,3 +61,11 @@ describe('CreateProjectDto — détails', () => {
     expect(errors({ ...valid, status: null, platforms: ['ios', 'web'] })).toEqual([]);
   });
 });
+
+describe('CreateProjectDto — image des fonctionnalités', () => {
+  it("accepte une capture envoyée et refuse une adresse douteuse", () => {
+    expect(errors({ ...valid, features: [{ title: 'Carte', text: '', imageUrl: '/uploads/a.png' }] })).toEqual([]);
+    expect(errors({ ...valid, features: [{ title: 'Carte', text: '', imageUrl: null }] })).toEqual([]);
+    expect(errors({ ...valid, features: [{ title: 'Carte', text: '', imageUrl: 'javascript:alert(1)' }] })).toContain('features');
+  });
+});

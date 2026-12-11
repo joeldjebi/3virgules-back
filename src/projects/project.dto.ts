@@ -52,6 +52,12 @@ export class TextItemDto {
   @IsString()
   @MaxLength(600)
   text: string;
+
+  @IsOptional()
+  @ValidateIf((_o, v) => v !== null)
+  @Matches(IMAGE_URL, { message: "Adresse d'image invalide." })
+  @MaxLength(500)
+  imageUrl?: string | null;
 }
 
 export class StatItemDto {

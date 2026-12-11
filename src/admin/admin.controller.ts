@@ -12,28 +12,33 @@ import {
   Query,
   UseGuards,
 } from '@nestjs/common';
+import { SkipThrottle } from '@nestjs/throttler';
 import { AdminGuard } from '../auth/admin.guard.js';
 import { ContactService } from '../contact/contact.service.js';
+import { ProjectsService } from '../projects/projects.service.js';
 import { WaitlistService } from '../waitlist/waitlist.service.js';
 import { MessagesQueryDto, SetReadDto, WaitlistQueryDto } from './admin-query.dto.js';
 import { toCsv } from './csv.js';
 
 @Controller('admin')
 @UseGuards(AdminGuard)
+@SkipThrottle()
 export class AdminController {
   constructor(
     private readonly waitlist: WaitlistService,
     private readonly contact: ContactService,
+    private readonly projects: ProjectsService,
   ) {}
 
   @Get('stats')
   async stats() {
-    const [waitlist, messages, unreadMessages] = await Promise.all([
+    const [projects, waitlist, messages, unreadMessages] = await Promise.all([
+      this.projects.count(),
       this.waitlist.count(),
       this.contact.count(),
       this.contact.countUnread(),
     ]);
-    return { waitlist, messages, unreadMessages };
+    return { projects, waitlist, messages, unreadMessages };
   }
 
   @Get('waitlist')

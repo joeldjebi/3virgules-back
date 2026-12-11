@@ -7,6 +7,8 @@ import { AdminModule } from './admin/admin.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { ContactModule } from './contact/contact.module.js';
 import { HealthController } from './health.controller.js';
+import { ProjectsModule } from './projects/projects.module.js';
+import { UploadsModule } from './uploads/uploads.module.js';
 import { WaitlistModule } from './waitlist/waitlist.module.js';
 
 @Module({
@@ -28,6 +30,8 @@ import { WaitlistModule } from './waitlist/waitlist.module.js';
     ContactModule,
     AuthModule,
     AdminModule,
+    ProjectsModule,
+    UploadsModule,
   ],
   controllers: [HealthController],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
